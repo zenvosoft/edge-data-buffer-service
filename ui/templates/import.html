@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>Load a file</h1>
+<section class="card"><form method="post" action="/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{choose .D.F "stream" "Stream, empty = as named in the file" .D.Streams}}{{input .D.F "file" "File" "file"}}</div>{{textarea .D.F "text" "Or paste the content"}}{{checkbox .D.F "again" "Load it although the same file was loaded before"}}<button type="submit">Load</button></form></section>
+<section class="card"><h2>Formats</h2><p>For machines without a network, and for records downloaded from another buffer.</p>
+<ul><li><strong>JSON lines</strong>, as this program writes them: <code>{"stream":"PRESS-1","seq":12,"at":"2026-03-01T06:00:00Z","data":{"force":41.2}}</code></li><li><strong>A table</strong> with comma or semicolon and column names in the first line. The columns <code>seq</code> and <code>time</code> are optional, all others become the data. Times without a zone are local.</li></ul>
+<p class="hint">Records with numbers are checked for repeats and gaps, as if the source had sent them. The largest file is 10 MB.</p></section>
+<h2>Loaded files</h2><div class="table-wrap"><table><thead><tr><th>Loaded</th><th>By</th><th>File</th><th class="num">New records</th><th class="num">Repeats</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.By}}</td><td>{{.Name}}</td><td class="num">{{.Records}}</td><td class="num">{{.Duplicates}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No files yet.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

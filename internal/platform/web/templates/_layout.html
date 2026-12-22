@@ -1,0 +1,42 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · {{.App}}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>:root{--accent:{{.Accent}}}</style>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  {{if .SignedIn}}<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">☰</button>{{end}}
+  <a class="brand" href="/">{{.App}}</a>
+  <span class="spacer"></span>
+  {{if .SignedIn}}
+  <a href="/account">{{.User.Name}} <small>({{rolename .User.Role}})</small></a>
+  <form method="post" action="/logout">{{csrf .}}<button class="link" type="submit">Sign out</button></form>
+  {{else}}<a class="button" href="/login">Sign in</a>{{end}}
+</header>
+<div class="shell{{if not .SignedIn}} public{{end}}">
+  {{if .SignedIn}}
+  <nav class="sidebar" id="sidebar" aria-label="Main">
+    {{range .Nav}}<a href="{{.Path}}"{{if active $ .Path}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+    {{if can $ "admin"}}
+    <span class="nav-group">Administration</span>
+    <a href="/admin/users"{{if active $ "/admin/users"}} aria-current="page"{{end}}>Users</a>
+    <a href="/admin/tokens"{{if active $ "/admin/tokens"}} aria-current="page"{{end}}>API tokens</a>
+    <a href="/admin/audit"{{if active $ "/admin/audit"}} aria-current="page"{{end}}>Audit trail</a>
+    <a href="/admin/backup">Download backup</a>
+    {{end}}
+  </nav>
+  {{end}}
+  <main id="main">
+    {{if .FlashText}}<p class="flash {{.FlashKind}}" role="status">{{.FlashText}}</p>{{end}}
+    {{template "content" .}}
+  </main>
+</div>
+</body>
+</html>{{end}}

@@ -1,0 +1,37 @@
+.filters .field{margin:0}
+.history{margin:0;padding-left:1.1rem}
+.notice{padding:.7rem 1rem;border-radius:8px;margin:0 0 .6rem;background:var(--warn-bg);color:var(--warn)}
+.notice a{color:inherit}
+.notice p{margin:0 0 .5rem}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice.good{background:var(--good-bg);color:var(--good)}
+.board{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin:1rem 0}
+.board .card{margin:0;border-top:4px solid var(--line)}
+.board .card.good{border-top-color:var(--good)}
+.board .card.bad{border-top-color:var(--bad)}
+.board .card.warn{border-top-color:#d97706}
+.board .card.info{border-top-color:var(--accent)}
+.hours{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--line)}
+.hours div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%}
+.hours span{flex:1;min-height:0;border-radius:2px 2px 0 0}
+.in{background:#94a3b8}
+.out{background:var(--accent)}
+.key{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-left:.6em}
+.scale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;color:var(--muted);font-size:.85rem;margin-top:.4rem}
+.balance{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.balance div{display:flex;flex-direction:column}
+.balance strong{font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.balance span{color:var(--muted);font-size:.85rem}
+.balance i{color:var(--muted);font-style:normal;font-size:1.2rem}
+.balance .good strong{color:var(--good)}
+.balance .bad strong{color:var(--bad)}
+.balance .warn strong{color:var(--warn)}
+td.data{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-wrap:anywhere;min-width:16rem}
+td .inline{flex-wrap:nowrap}
+td .inline input{min-width:12rem}
+pre{background:#eef1f4;padding:1rem;border-radius:8px;overflow:auto;margin:1rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem}
+h3{margin:0;font-size:1rem}
+summary{cursor:pointer;font-weight:600}
+details .table-wrap{margin-top:1rem}
+textarea[name=text]{font-family:ui-monospace,Consolas,monospace}

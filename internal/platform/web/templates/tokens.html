@@ -1,0 +1,22 @@
+{{define "content"}}
+<h1>API tokens</h1>
+<p>Machines and other systems use a token to call this application: <code>Authorization: Bearer TOKEN</code>.</p>
+{{if .D.Secret}}<div class="flash ok" role="status">Copy this token now. It will not be shown again.<br><code class="secret">{{.D.Secret}}</code></div>{{end}}
+<section class="card">
+<h2>New token</h2>
+{{formerror .D.F}}
+<form method="post" action="/admin/tokens" class="inline">
+{{csrf .}}
+{{input .D.F "name" "Name" "text" "required" "maxlength=60"}}
+{{choose .D.F "role" "Role" .D.Roles "required"}}
+<button type="submit">Create token</button>
+</form>
+</section>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Role</th><th>Created</th><th>Status</th><th></th></tr></thead>
+<tbody>{{range .D.Tokens}}<tr>
+<td>{{.Name}}</td><td>{{rolename .Role}}</td><td>{{datetime .CreatedAt}}</td>
+<td>{{if .Revoked}}{{badge "muted" "Revoked"}}{{else}}{{badge "good" "Active"}}{{end}}</td>
+<td>{{if not .Revoked}}<form method="post" action="/admin/tokens/{{.ID}}/revoke" data-confirm="Revoke this token? Systems using it will stop working.">{{csrf $}}<button class="danger" type="submit">Revoke</button></form>{{end}}</td>
+</tr>{{else}}<tr><td colspan="5" class="empty">No tokens yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

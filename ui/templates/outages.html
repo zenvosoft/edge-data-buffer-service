@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Outages</h1><a class="button ghost" href="/outages/export.csv">Export CSV</a></div>
+{{template "outagetable" .D.Rows}}{{pager .D.Pager}}
+<p class="hint">An outage starts with the first failed delivery and ends with the next one that works. Time to catch up is the time from the end until nothing was waiting. Times in which this program was off for more than 3 minutes are listed as "This buffer".</p>
+{{end}}

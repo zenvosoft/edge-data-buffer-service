@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Refused records</h1>
+<form class="filters" method="get" action="/rejects">{{choose .D.F "status" "Status" .D.States}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Noted</th><th>Stream</th><th class="num">Record</th><th>Destination</th><th>Answer of the receiver</th><th>Status</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Stream.Code}}</td><td class="num"><a href="/rejects/{{.ID}}">{{.N}}</a></td><td>{{.Destination.Code}}</td><td>{{.Answer}}</td><td>{{template "rejectstate" .Status}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No refused records.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+<p class="hint">The answers 400, 409, 413 and 422 mean that the receiver does not want the content. The buffer then halves the request until the single record is found.</p>
+{{end}}
+{{define "rejectstate"}}{{if eq . "open"}}{{badge "warn" "Needs a decision"}}{{else if eq . "sent"}}{{badge "good" "Sent again"}}{{else if eq . "replayed"}}{{badge "info" "Part of a replay"}}{{else}}{{badge "muted" "Discarded"}}{{end}}{{end}}

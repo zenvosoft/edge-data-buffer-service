@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>Add user</h1>
+<section class="card narrow left">
+{{formerror .D.F}}
+<form method="post">
+{{csrf .}}
+{{input .D.F "username" "Username" "text" "required" "autocomplete=off"}}
+{{input .D.F "name" "Name" "text" "required"}}
+{{choose .D.F "role" "Role" .D.Roles "required"}}
+{{input .D.F "password" "Initial password (at least 10 characters)" "password" "required" "minlength=10" "autocomplete=new-password"}}
+<button type="submit">Add user</button> <a class="button ghost" href="/admin/users">Cancel</a>
+</form>
+</section>
+{{end}}

@@ -1,0 +1,25 @@
+{{define "content"}}
+<h1>{{.D.User.Username}}</h1>
+<div class="grid two">
+<section class="card">
+<h2>Details</h2>
+{{formerror .D.F}}
+<form method="post">
+{{csrf .}}
+{{input .D.F "name" "Name" "text" "required"}}
+{{choose .D.F "role" "Role" .D.Roles "required"}}
+{{checkbox .D.F "active" "Can sign in"}}
+<button type="submit">Save</button> <a class="button ghost" href="/admin/users">Cancel</a>
+</form>
+</section>
+<section class="card">
+<h2>Reset password</h2>
+<form method="post" action="/admin/users/{{.D.User.ID}}/password">
+{{csrf .}}
+<div class="field"><label for="newpass">New password (at least 10 characters)</label>
+<input id="newpass" type="password" name="password" minlength="10" required autocomplete="new-password"></div>
+<button type="submit">Reset password</button>
+</form>
+</section>
+</div>
+{{end}}

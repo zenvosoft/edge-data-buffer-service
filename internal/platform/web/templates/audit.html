@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Audit trail</h1>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Search user, action or detail" aria-label="Search"><button type="submit">Search</button></form>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Detail</th></tr></thead>
+<tbody>{{range .D.Entries}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Entity}} #{{.EntityID}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">Nothing found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

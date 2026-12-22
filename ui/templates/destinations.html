@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Destinations</h1>{{if can $ "supervisor"}}<a class="button" href="/destinations/new">Add destination</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Way</th><th class="num">Streams</th><th class="num">Waiting</th><th>Oldest</th><th>Last delivery</th><th>Status</th></tr></thead><tbody>{{range .D}}<tr><td><a href="/destinations/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td>{{.KindText}}</td><td class="num">{{len .Routes}}</td><td class="num">{{.Waiting}}</td><td>{{if not .Oldest.IsZero}}{{ago .Oldest}}{{end}}</td><td>{{ago .LastAt}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>{{else}}<tr><td colspan="8" class="empty">No destinations yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

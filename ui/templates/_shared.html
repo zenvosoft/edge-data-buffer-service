@@ -1,0 +1,14 @@
+{{define "history"}}<section class="card"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+
+{{define "balance"}}<div class="balance"><div><strong>{{.Total}}</strong><span>taken over</span></div><i>=</i><div class="good"><strong>{{.Delivered}}</strong><span>delivered</span></div><i>+</i><div><strong>{{.Waiting}}</strong><span>waiting</span></div><i>+</i><div{{if .Lost}} class="bad"{{end}}><strong>{{.Lost}}</strong><span>lost or skipped</span></div><i>+</i><div{{if .Refused}} class="warn"{{end}}><strong>{{.Refused}}</strong><span>refused</span></div></div>{{end}}
+
+{{define "losstable"}}<div class="table-wrap"><table><thead><tr><th>Noted</th><th>Stream</th><th>Destination</th><th>Records</th><th class="num">Count</th><th>Time of the data</th><th>Cause</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td><a href="/streams/{{.StreamID}}">{{.Stream}}</a></td><td>{{.Destination}}</td><td>{{if .Count}}{{.From}} to {{.To}}{{else}}from {{.From}} on{{end}}</td><td class="num">{{.Count}}{{if .Recovered}}<br><span class="hint">{{.Recovered}} replayed</span>{{end}}</td><td>{{if .FirstAt.IsZero}}not known{{else}}{{datetime .FirstAt}} to {{datetime .LastAt}}{{end}}</td><td>{{.CauseText}}{{if .By}}, {{.By}}{{end}}{{if .Reason}}<br><span class="hint">{{.Reason}}</span>{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">Nothing was lost.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "outagetable"}}<div class="table-wrap"><table><thead><tr><th>Destination</th><th>From</th><th>To</th><th class="num">Duration</th><th>Problem</th><th class="num">Waiting at the end</th><th class="num">Time to catch up</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{if .DestinationID}}<a href="/destinations/{{.DestinationID}}">{{.Code}}</a>{{else}}{{.Code}}{{end}}</td><td>{{datetime .From}}</td><td>{{if .Open}}{{badge "bad" "still open"}}{{else}}{{datetime .To}}{{end}}</td><td class="num">{{dur .Length}}</td><td>{{if .Planned}}{{badge "info" "Paused"}} {{.By}}: {{end}}{{.Problem}}</td><td class="num">{{if not .Open}}{{.Backlog}}{{end}}</td><td class="num">{{if not .CaughtUp.IsZero}}{{dur .Recovery}}{{else if not .Open}}not yet{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No outages.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "missing"}}{{if .IsZero}}the start{{else}}{{datetime .}}{{end}}{{end}}

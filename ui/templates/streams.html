@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Streams</h1>{{if can $ "supervisor"}}<a class="button" href="/streams/new">Add stream</a>{{end}}</div>
+<form class="filters" method="get" action="/streams">{{input .D.F "q" "Search" "search"}}<button type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Area</th><th>Priority</th><th class="num">Received</th><th class="num">Complete</th><th class="num">Waiting</th><th class="num">On disk</th><th>Last record</th><th>Status</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/streams/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td>{{.Area}}</td><td>{{.PriorityText}}</td><td class="num">{{.Received}}</td><td class="num">{{num .Completeness}}%</td><td class="num">{{.Waiting}}</td><td class="num">{{.Size}}</td><td>{{ago .ReceivedAt}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{else if .Quiet}}{{badge "bad" "Silent"}}{{else if .Unrouted}}{{badge "warn" "No destination"}}{{else}}{{badge "good" "In use"}}{{end}}</td></tr>{{else}}<tr><td colspan="10" class="empty">No streams found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+<p class="hint">Complete = received ÷ (received + numbers that the source skipped). Sources without numbers always show 100%.</p>
+{{end}}

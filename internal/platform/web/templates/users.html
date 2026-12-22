@@ -1,0 +1,9 @@
+{{define "content"}}
+<div class="page-head"><h1>Users</h1><a class="button" href="/admin/users/new">Add user</a></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Added</th></tr></thead>
+<tbody>{{range .D}}<tr>
+<td><a href="/admin/users/{{.ID}}">{{.Username}}</a></td><td>{{.Name}}</td><td>{{rolename .Role}}</td>
+<td>{{if .Active}}{{badge "good" "Active"}}{{else}}{{badge "muted" "Disabled"}}{{end}}</td><td>{{date .CreatedAt}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}

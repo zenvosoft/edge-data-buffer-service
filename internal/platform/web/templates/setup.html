@@ -1,0 +1,16 @@
+{{define "content"}}
+<section class="card narrow">
+<h1>First-time setup</h1>
+<p>Create the first administrator. The setup code is printed in the server window.</p>
+{{formerror .D}}
+<form method="post" action="/setup">
+{{csrf .}}
+{{input .D "code" "Setup code" "text" "required" "autocomplete=off"}}
+{{input .D "username" "Username" "text" "required" "autocomplete=username"}}
+{{input .D "name" "Your name" "text" "required" "autocomplete=name"}}
+{{input .D "password" "Password (at least 10 characters)" "password" "required" "minlength=10" "autocomplete=new-password"}}
+{{input .D "confirm" "Repeat password" "password" "required" "autocomplete=new-password"}}
+<button type="submit">Create administrator</button>
+</form>
+</section>
+{{end}}

@@ -1,0 +1,9 @@
+{{define "content"}}
+<section class="hero"><h1>The network may fail. The data stays.</h1><p>{{.Tagline}}</p><p><a class="button" href="/login">Sign in</a></p></section>
+<div class="grid">
+<section class="card"><h2>On the disk first</h2><p>A machine gets its answer only after its records are written and flushed to the disk of the buffer.</p></section>
+<section class="card"><h2>In order</h2><p>When the connection is back, important streams go first and each stream keeps its order.</p></section>
+<section class="card"><h2>One bad record stops nothing</h2><p>A record that the receiver refuses is found and set aside, and the others go on.</p></section>
+<section class="card"><h2>An account without gaps</h2><p>Every record is delivered, waiting, refused, or listed as lost with its number and the cause.</p></section>
+</div>
+{{end}}

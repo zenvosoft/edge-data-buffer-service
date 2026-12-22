@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Missing records</h1><a class="button ghost" href="/losses/export.csv">Export CSV</a></div>
+<h2>Lost in the buffer</h2>{{template "losstable" .D.Losses}}{{pager .D.Pager}}
+<h2>Not sent by the source</h2>
+<div class="table-wrap"><table><thead><tr><th>Noted</th><th>Stream</th><th>Numbers</th><th class="num">Count</th><th>Between</th><th>Explanation</th></tr></thead><tbody>{{range .D.Gaps}}<tr><td>{{datetime .CreatedAt}}</td><td><a href="/streams/{{.StreamID}}">{{.Stream}}</a></td><td>{{.From}} to {{.To}}</td><td class="num">{{.Count}}</td><td>{{template "missing" .Before}} and {{datetime .After}}</td><td>{{if .Known}}{{.Known}} <span class="hint">{{.By}}</span>{{else}}{{badge "warn" "Open"}}{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">The numbers of all sources are complete.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Numbers that arrive later close their gap. The list shows the newest 100 gaps, the export has all.</p>
+{{end}}

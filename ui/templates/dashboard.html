@@ -1,0 +1,21 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if not .D.Streams}}<section class="card"><h2>Start here</h2><ol><li>Add a <a href="/streams">stream</a> for each source of records.</li><li>Add a <a href="/destinations">destination</a>, the system that needs the records, and choose its streams.</li><li>Send records with an API token of an operator. The README has examples.</li></ol></section>{{end}}
+<div id="live" data-refresh="5">
+<div class="stats">
+<div class="stat"><strong>{{.D.Waiting}}</strong><span>records waiting</span></div>
+<div class="stat"><strong>{{if .D.Known}}{{dur .D.Runway}}{{else}}–{{end}}</strong><span>until the buffer is full if nothing can be sent</span></div>
+<div class="stat"><strong>{{pct .D.Used}}</strong><span>of {{.D.Quota}} needed for waiting records</span></div>
+<div class="stat"><strong>{{num .D.Inflow.Records}}</strong><span>records per hour, last 24 hours</span></div>
+<div class="stat{{if .D.Lost}} bad{{end}}"><strong>{{.D.Lost}}</strong><span>lost in the last 24 hours</span></div>
+</div>
+{{range .D.Alarms}}<p class="notice {{.Kind}}"><a href="{{.Link}}">{{.Text}}</a></p>{{else}}{{if .D.Streams}}<p class="notice good">No alarms.</p>{{end}}{{end}}
+<div class="board">{{range .D.Destinations}}{{if .Active}}<section class="card {{.StatusKind}}"><h2><a href="/destinations/{{.ID}}">{{.Label}}</a> {{badge .StatusKind .StatusText}}</h2>
+<dl class="facts"><dt>Waiting</dt><dd>{{.Waiting}}</dd>{{if not .Oldest.IsZero}}<dt>Oldest</dt><dd>{{ago .Oldest}}</dd>{{end}}<dt>Last delivery</dt><dd>{{ago .LastAt}}</dd>{{if .Outage.ID}}<dt>Since</dt><dd>{{datetime .Outage.From}}</dd>{{end}}</dl></section>{{end}}{{end}}</div>
+{{if .D.Streams}}<section class="card"><h2>Traffic in the last 24 hours</h2>
+<div class="hours" role="img" aria-label="Records received and delivered per hour">{{range .D.Hours}}<div title="{{clock .Hour}}: {{.Received}} received, {{.Delivered}} delivered"><span class="in" style="height:{{.In}}%"></span><span class="out" style="height:{{.Out}}%"></span></div>{{end}}</div>
+<div class="scale"><span>24 hours ago</span><span><b class="key in"></b> received <b class="key out"></b> delivered, highest hour {{.D.Top}}</span><span>now</span></div></section>
+<div class="table-wrap"><table><thead><tr><th>Stream</th><th>Priority</th><th class="num">Waiting</th><th class="num">Records per hour</th><th>Last record</th><th></th></tr></thead><tbody>{{range .D.Streams}}<tr><td><a href="/streams/{{.ID}}">{{.Code}}</a> {{.Name}}</td><td>{{.PriorityText}}</td><td class="num">{{.Waiting}}</td><td class="num">{{num .Records}}</td><td>{{ago .ReceivedAt}}</td><td>{{if .Quiet}}{{badge "bad" "Silent"}}{{end}}{{if .OpenGaps}} {{badge "warn" "Gaps"}}{{end}}</td></tr>{{end}}</tbody></table></div>{{end}}
+</div>
+<p class="hint">Time until full = (space − waiting data) ÷ average inflow of the last 24 hours. Delivered records that are kept for a replay do not count, because they make room when needed.</p>
+{{end}}

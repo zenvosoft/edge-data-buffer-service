@@ -1,0 +1,6 @@
+{{define "content"}}{{$x := .D}}
+<div class="page-head"><h1>Record {{$x.N}} of {{$x.Stream.Code}}</h1><a class="button ghost" href="/rejects">All refused records</a></div>
+<section class="card"><dl class="facts"><dt>Refused by</dt><dd><a href="/destinations/{{$x.DestinationID}}">{{$x.Destination.Code}}</a></dd><dt>Answer</dt><dd>{{$x.Answer}}</dd><dt>Number of the source</dt><dd>{{if $x.Seq}}{{$x.Seq}}{{else}}–{{end}}</dd><dt>Time of the source</dt><dd>{{date $x.At}} {{clock $x.At}}</dd><dt>Status</dt><dd>{{$x.Status}}{{if $x.By}}, {{$x.By}}: {{$x.Reason}}{{end}}</dd></dl><pre>{{$x.Text}}</pre></section>
+{{if and (eq $x.Status "open") (can $ "supervisor")}}<section class="card"><h2>Decision</h2><p class="hint">Sent again, the record arrives out of order and is marked as late.</p><form method="post" action="/rejects/{{$x.ID}}/decide">{{csrf $}}<div class="field"><label for="what">What to do</label><select id="what" name="what" required><option value="resend">Send it again</option><option value="discard">Discard it for good</option></select></div><div class="field"><label for="reason">Reason</label><input id="reason" name="reason" type="text" required maxlength="300"></div><button type="submit">Save</button></form></section>{{end}}
+{{template "history" $x.History}}
+{{end}}

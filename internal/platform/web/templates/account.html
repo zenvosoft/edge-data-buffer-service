@@ -1,0 +1,15 @@
+{{define "content"}}
+<h1>Your account</h1>
+<section class="card narrow left">
+<p>Signed in as <strong>{{.User.Username}}</strong>, {{rolename .User.Role}}.</p>
+<h2>Change password</h2>
+{{formerror .D}}
+<form method="post" action="/account">
+{{csrf .}}
+{{input .D "current" "Current password" "password" "required" "autocomplete=current-password"}}
+{{input .D "password" "New password (at least 10 characters)" "password" "required" "minlength=10" "autocomplete=new-password"}}
+{{input .D "confirm" "Repeat new password" "password" "required" "autocomplete=new-password"}}
+<button type="submit">Change password</button>
+</form>
+</section>
+{{end}}
