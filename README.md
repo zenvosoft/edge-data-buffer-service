@@ -38,7 +38,7 @@ real mobile line, or by cutting the power of a computer. It has not been used in
 - Users with four roles, password change and an administrator page to manage them
 - API tokens with their own role, which can be revoked at any time
 - Audit trail of changes, with who, when and what
-- Download of a complete backup from the browser
+- Download of a backup of all records from the browser
 - Pages that adapt to phones, tablets and wide screens, and a print layout
 - One program file with all pages inside: no database server, no Node.js, no Docker, no third-party packages
 <!-- /included -->
@@ -205,7 +205,7 @@ later. The connection is not encrypted, so use it only inside the machine networ
 - Sign-in is blocked for a few minutes after repeated wrong passwords, and sessions end after 12 hours.
 - Forms are protected against cross-site requests, and pages are sent with a content security policy.
 - The server listens on this computer only until you change `ADDR`. Turn on HTTPS before you use it over a network.
-- To restore, save the backup as `snapshot.json` in an empty data folder and start the application.
+- To restore the records, save the backup as `snapshot.json` in an empty data folder and start the application. Files that the application keeps outside its records, where it has any, must be copied separately.
 
 ## Project layout
 
