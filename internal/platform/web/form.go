@@ -158,7 +158,12 @@ func (f *Form) ID(name, label string, required bool) int64 {
 func (f *Form) Bool(name string) bool { return f.Get(name) == "on" }
 
 // FormatFloat prints a number without needless zeros.
-func FormatFloat(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
+func FormatFloat(v float64) string {
+	if v == 0 {
+		v = 0 // a tiny negative number that was rounded is -0 and would print as "-0"
+	}
+	return strconv.FormatFloat(v, 'f', -1, 64)
+}
 
 // FormatDate formats a date for a date input; zero gives "".
 func FormatDate(t time.Time) string { return formatInput(t, dateLayout) }
